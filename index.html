@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تم التهكير</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #000;
+            overflow: hidden;
+            font-family: 'Courier New', Courier, monospace;
+        }
+        canvas {
+            display: block;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+        .container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+            text-align: center;
+            width: 100%;
+            pointer-events: none;
+        }
+        h1 {
+            color: #0f0;
+            font-size: 6vw;
+            text-shadow: 0 0 10px #0f0, 0 0 20px #0f0, 0 0 40px #008f11;
+            margin: 0;
+            animation: glitch 3s linear infinite;
+        }
+        .subtitle {
+            color: #00ff00;
+            font-size: 2vw;
+            margin-top: 20px;
+            letter-spacing: 5px;
+            font-family: Arial, sans-serif;
+            animation: pulse 1.5s infinite;
+            text-shadow: 0 0 10px #0f0;
+        }
+        @keyframes glitch {
+            2%, 64% { transform: translate(2px, 0) skew(0deg); }
+            4%, 60% { transform: translate(-2px, 0) skew(0deg); }
+            62% { transform: translate(0, 0) skew(5deg); }
+        }
+        @keyframes pulse {
+            0% { opacity: 0.5; }
+            50% { opacity: 1; }
+            100% { opacity: 0.5; }
+        }
+        
+        /* تأثيرات إضافية لجعلها تبدو كشاشة هكر */
+        .scanlines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(
+                to bottom,
+                rgba(255,255,255,0),
+                rgba(255,255,255,0) 50%,
+                rgba(0,0,0,0.2) 50%,
+                rgba(0,0,0,0.2)
+            );
+            background-size: 100% 4px;
+            z-index: 3;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="scanlines"></div>
+    <canvas id="matrix"></canvas>
+    
+    <div class="container">
+        <h1>تم التهكير من قبل جوست البغدادي</h1>
+        <div class="subtitle">SYSTEM BREACHED - ALL DATA COMPROMISED</div>
+    </div>
+
+    <script>
+        // تأثير الماتريكس (تساقط الأكواد)
+        const canvas = document.getElementById('matrix');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        // الحروف المستخدمة في التساقط
+        const latin = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        const nums = '0123456789';
+        const arabic = 'ابتثجحخدذرزسشصضطظعغفقكلمنهوي';
+        const symbols = '!@#$%^&*()_+-=[]{}|;:,.<>?';
+
+        const alphabet = latin + nums + arabic + symbols;
+
+        const fontSize = 18;
+        const columns = canvas.width / fontSize;
+
+        const rainDrops = [];
+
+        for (let x = 0; x < columns; x++) {
+            rainDrops[x] = 1;
+        }
+
+        const draw = () => {
+            // خلفية شفافة قليلاً لإنشاء تأثير الذيل للمسارات
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // لون النص الأخضر الفاتح
+            ctx.fillStyle = '#0F0';
+            ctx.font = fontSize + 'px monospace';
+
+            for (let i = 0; i < rainDrops.length; i++) {
+                const text = alphabet.charAt(Math.floor(Math.random() * alphabet.length));
+                
+                // رسم الحرف
+                ctx.fillText(text, i * fontSize, rainDrops[i] * fontSize);
+
+                // إعادة قطرة المطر إلى الأعلى بشكل عشوائي
+                if (rainDrops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    rainDrops[i] = 0;
+                }
+                rainDrops[i]++;
+            }
+        };
+
+        // سرعة التساقط
+        setInterval(draw, 35);
+
+        // تعديل حجم الكانفاس عند تغيير حجم النافذة
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+</html>
